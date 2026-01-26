@@ -4,7 +4,7 @@
 THRESHOLD=20
 
 # Get the lowest battery percentage from connected devices
-BATTERY_LEVEL=$(pmset -g accps | grep -oE '[0-9]+%' | tr -d '%' | sort -n | head -1)
+BATTERY_LEVEL=$(pmset -g accps | perl -nE 'say $1 if /(\d+)%/' | sort -n | head -1)
 
 if [ -z "$BATTERY_LEVEL" ]; then
     echo "No Bluetooth devices with battery reporting found."
