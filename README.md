@@ -5,10 +5,13 @@ Monitor battery levels of connected Bluetooth devices on macOS and send notifica
 ## Usage
 
 ```bash
+# Use default 20% threshold
 python3 bluetooth_monitor.py
-```
 
-Set the battery threshold by modifying the `THRESHOLD` variable (default: 20%).
+# Set custom threshold
+python3 bluetooth_monitor.py -t 50
+python3 bluetooth_monitor.py --threshold 30
+```
 
 ## Requirements
 

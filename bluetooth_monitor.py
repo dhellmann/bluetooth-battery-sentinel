@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 
+import argparse
 import re
 import subprocess
-
-# Set your threshold
-THRESHOLD = 20
 
 
 def get_device_battery_info():
@@ -48,6 +46,15 @@ def send_notification(message, title="Low Battery Warning"):
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Monitor Bluetooth device battery levels")
+    parser.add_argument(
+        "-t", "--threshold", 
+        type=int, 
+        default=20, 
+        help="Battery threshold percentage (default: 20%%)"
+    )
+    args = parser.parse_args()
+    
     devices = get_device_battery_info()
 
     if not devices:
@@ -60,7 +67,7 @@ def main():
     for device_name, battery_level in devices:
         print(f"{device_name}: {battery_level}%")
 
-        if battery_level <= THRESHOLD:
+        if battery_level <= args.threshold:
             low_battery_devices.append(f"{device_name}: {battery_level}%")
 
     # Send notification if any devices are below threshold
