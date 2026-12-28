@@ -1,4 +1,4 @@
-# Bluetooth Monitor
+# Bluetooth Battery Sentinel
 
 Monitor battery levels of connected Bluetooth devices on macOS and send notifications when batteries are low.
 
@@ -6,11 +6,11 @@ Monitor battery levels of connected Bluetooth devices on macOS and send notifica
 
 ```bash
 # Use default 20% threshold
-python3 bluetooth_monitor.py
+python3 bluetooth_battery_sentinel.py
 
 # Set custom threshold
-python3 bluetooth_monitor.py -t 50
-python3 bluetooth_monitor.py --threshold 30
+python3 bluetooth_battery_sentinel.py -t 50
+python3 bluetooth_battery_sentinel.py --threshold 30
 ```
 
 ## Requirements

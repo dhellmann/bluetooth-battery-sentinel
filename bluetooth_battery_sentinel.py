@@ -46,7 +46,7 @@ def send_notification(message, title="Low Battery Warning"):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Monitor Bluetooth device battery levels")
+    parser = argparse.ArgumentParser(description="Bluetooth Battery Sentinel")
     parser.add_argument(
         "-t", "--threshold", 
         type=int, 
